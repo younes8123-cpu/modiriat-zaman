@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2459d3">
+<meta name="description" content="برنامه مدیریت زمان، کارهای روزانه و یادداشت‌ها">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مدیریت زمان</title>
+<style>
+:root{--blue:#2459d3;--blue2:#397cf3;--ink:#24324b;--muted:#75829a;--bg:#f2f6ff;--green:#21a66b;--pink:#ff6e9a;--gold:#ffbf3f}
+*{box-sizing:border-box}html{font-size:16px}body{margin:0;background:linear-gradient(180deg,#e9f1ff,#f9fbff 42%,#edf8f4);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(130deg,#1946b5,#438cff);color:white;padding:22px 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 8px 22px #2459d333}
+.top{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 4px 12px #163b8c55}.brand{font-size:23px;font-weight:900}.sub{font-size:13px;opacity:.9;margin-top:5px}
+.greeting{margin-top:20px;background:#ffffff20;border:1px solid #ffffff50;border-radius:18px;padding:13px 15px;font-size:15px;line-height:1.9}
+main{max-width:620px;margin:auto;padding:16px 14px 34px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 15px}.stat{background:white;border-radius:17px;padding:13px 8px;text-align:center;box-shadow:0 4px 14px #2b5b9c12}.stat b{display:block;color:var(--blue);font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tab{border:0;border-radius:14px;padding:12px 4px;background:#fff;color:#42516d;font: bold 13px Tahoma;box-shadow:0 3px 10px #2b5b9c12}.tab.active{background:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border-radius:20px;padding:16px;margin-bottom:13px;box-shadow:0 5px 18px #2b5b9c12;border:1px solid #e8efff}
+h2{font-size:17px;margin:0 0 13px;color:#243b68}.date{font-size:13px;color:var(--muted);margin-bottom:12px}
+input,textarea,select{width:100%;border:1.5px solid #dce6fa;border-radius:13px;padding:13px;font:14px Tahoma;background:#fbfdff;color:var(--ink);outline:none}textarea{min-height:110px;resize:vertical;line-height:1.9}input:focus,textarea:focus{border-color:#6b9bff}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+button{cursor:pointer}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,#2864df,#438cff);color:white;font:bold 14px Tahoma;padding:13px 16px;box-shadow:0 4px 10px #2864df30}.soft{border:0;border-radius:12px;background:#edf3ff;color:#2857b6;padding:10px 13px;font:bold 13px Tahoma}
+.task{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid #edf1f8}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:#21a66b}.task .tasktext{flex:1;font-size:14px;line-height:1.6}.task.done .tasktext{text-decoration:line-through;color:#9aa5b7}.tag{font-size:11px;padding:5px 8px;border-radius:9px;background:#fff2d6;color:#9a6500}.delete{border:0;background:#fff0f2;color:#d64e69;border-radius:9px;padding:7px 9px}
+.note{padding:12px;border:1px solid #e6edfa;border-radius:14px;margin-top:9px;background:#fbfdff}.note strong{display:block;margin-bottom:6px}.note p{margin:0;white-space:pre-wrap;line-height:1.8;font-size:13px}
+.affirm{background:linear-gradient(120deg,#fff1b8,#fff9e6);border:1px solid #ffe08a;color:#865900;border-radius:17px;padding:14px;text-align:center;font-weight:bold;line-height:1.9;margin-top:12px}
+.empty{text-align:center;color:#98a3b5;padding:20px 8px;font-size:13px}.progress{height:12px;background:#e8eef9;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#20b879,#83d96e);width:0%;border-radius:99px;transition:width .25s}.foot{text-align:center;color:#96a1b3;font-size:11px;padding:14px}
+@media(min-width:700px){main{padding-top:22px}.brand{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">⏰</div><div><div class="brand">مدیریت زمان</div><div class="sub">برنامه‌ریزی آرام، روزهای پربار 🌱</div></div></div>
+ <div class="greeting" id="greeting">سلام! امروز فرصت تازه‌ای برای یک قدم خوب است. ✨</div>
+</header>
+<main>
+ <div class="stats">
+  <div class="stat"><b id="total">۰</b><span>کارهای امروز</span></div>
+  <div class="stat"><b id="done">۰</b><span>انجام‌شده</span></div>
+  <div class="stat"><b id="percent">۰٪</b><span>پیشرفت</span></div>
+ </div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:9px"><strong>پیشرفت امروز</strong><span id="progressLabel" style="font-size:12px;color:#75829a">هنوز شروع نشده</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="today">📅 برنامه امروز</button>
+  <button class="tab" data-tab="notes">📝 یادداشت‌ها</button>
+  <button class="tab" data-tab="report">🏆 گزارش من</button>
+ </nav>
+ <section class="panel active" id="today">
+  <div class="card">
+   <h2>🌞 کارهای امروز</h2><div class="date" id="todayDate"></div>
+   <div class="row"><input id="taskInput" placeholder="مثلاً مطالعه، ورزش، تماس..." maxlength="90"><button class="primary" id="addTask">افزودن</button></div>
+   <div id="taskList"></div>
+   <div class="affirm" id="praise">🌟 قدم‌های کوچک، موفقیت‌های بزرگ می‌سازند. شروع کنید؛ شما می‌توانید!</div>
+  </div>
+ </section>
+ <section class="panel" id="notes">
+  <div class="card">
+   <h2>📝 دفتر یادداشت من</h2>
+   <input id="noteTitle" placeholder="عنوان یادداشت (اختیاری)" maxlength="70" style="margin-bottom:9px">
+   <textarea id="noteBody" placeholder="ایده‌ها، قرارها و فکرهای مهمتان را اینجا بنویسید..."></textarea>
+   <button class="primary" id="saveNote" style="width:100%;margin-top:9px">ذخیره یادداشت</button>
+   <div id="notesList"></div>
+  </div>
+ </section>
+ <section class="panel" id="report">
+  <div class="card">
+   <h2>🏆 آمار و آفرین‌ها</h2>
+   <div class="stats">
+    <div class="stat"><b id="rTotal">۰</b><span>کل کارها</span></div>
+    <div class="stat"><b id="rDone">۰</b><span>کارهای موفق</span></div>
+    <div class="stat"><b id="rNotes">۰</b><span>یادداشت‌ها</span></div>
+   </div>
+   <div class="affirm">👏 آفرین! همین که برای زمانتان ارزش قائل شده‌اید، یک موفقیت بزرگ است.</div>
+   <p style="font-size:13px;line-height:2;color:#6e7c94">اطلاعات برنامه روی همین گوشی ذخیره می‌شود. برای حفظ اطلاعات، داده‌های مرورگر را پاک نکنید.</p>
+  </div>
+ </section>
+ <div class="foot">ساخته‌شده با عشق برای روزهایی منظم‌تر 💙</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const todayKey=new Date().toLocaleDateString('en-CA');
+const key='modiriat-zaman-v1';
+let data={tasks:[],notes:[]};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function render(){
+ const total=data.tasks.length,done=data.tasks.filter(x=>x.done).length,pct=total?Math.round(done/total*100):0;
+ $('total').textContent=fa(total);$('done').textContent=fa(done);$('percent').textContent=fa(pct)+'٪';
+ $('bar').style.width=pct+'%';$('progressLabel').textContent=total?fa(pct)+'٪ تکمیل شده':'هنوز شروع نشده';
+ $('taskList').innerHTML='';
+ if(!total)$('taskList').innerHTML='<div class="empty">هنوز کاری ثبت نکرده‌اید؛ اولین کارتان را اضافه کنید 🌷</div>';
+ data.tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='task'+(t.done?' done':'');d.innerHTML=`<input type="checkbox" ${t.done?'checked':''} aria-label="انجام شد"><span class="tasktext"></span><span class="tag">${t.done?'تمام شد':'در برنامه'}</span><button class="delete" aria-label="حذف">×</button>`;d.querySelector('.tasktext').textContent=t.text;d.querySelector('input').onchange=e=>{data.tasks[i].done=e.target.checked;save()};d.querySelector('button').onclick=()=>{data.tasks.splice(i,1);save()};$('taskList').append(d)});
+ $('praise').textContent=total&&done===total?'🎉 آفرین! همه کارهای امروز را انجام دادید؛ به خودتان افتخار کنید!':done?'👏 آفرین! '+fa(done)+' کار را با موفقیت انجام دادید. ادامه بدهید!':'🌟 قدم‌های کوچک، موفقیت‌های بزرگ می‌سازند. شروع کنید؛ شما می‌توانید!';
+ $('notesList').innerHTML='';if(!data.notes.length)$('notesList').innerHTML='<div class="empty">یادداشتی ندارید.</div>';
+ data.notes.forEach((n,i)=>{const el=document.createElement('div');el.className='note';const title=document.createElement('strong');title.textContent=n.title||'یادداشت بدون عنوان';const p=document.createElement('p');p.textContent=n.body;const del=document.createElement('button');del.className='delete';del.textContent='حذف یادداشت';del.style.marginTop='9px';del.onclick=()=>{data.notes.splice(i,1);save()};el.append(title,p,del);$('notesList').append(el)});
+ $('rTotal').textContent=fa(total);$('rDone').textContent=fa(done);$('rNotes').textContent=fa(data.notes.length);
+}
+$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(!v)return;data.tasks.push({text:v,done:false});$('taskInput').value='';save()};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+$('saveNote').onclick=()=>{const body=$('noteBody').value.trim();if(!body){$('noteBody').focus();return}data.notes.unshift({title:$('noteTitle').value.trim(),body});$('noteTitle').value='';$('noteBody').value='';save()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+const now=new Date();$('todayDate').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('greeting').textContent='سلام و روزتان بخیر 🌼 امروز را با یک کار کوچک و ارزشمند شروع کنید.';
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
